@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Biomnitrix V3 - Hologram Edition</title>
+    <style>
+        :root { --p: lime; --bg: #000; --card: #111; --danger: #ff3c00; --weak: #ffea00; }
+        body { background: var(--bg); color: var(--p); font-family: 'Segoe UI', sans-serif; text-align: center; margin: 0; padding: 10px; -webkit-font-smoothing: antialiased; }
+        h1 { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px var(--p); margin: 15px 0; }
+        .main-container { background: var(--card); border: 2px solid var(--p); border-radius: 20px; padding: 15px; box-shadow: 0 0 30px rgba(0,255,0,0.15); max-width: 500px; margin: 0 auto; }
+        select { background: #000; color: var(--p); border: 1px solid var(--p); padding: 12px; width: 100%; margin: 8px 0; border-radius: 10px; font-size: 1rem; outline: none; -webkit-appearance: none; }
+        button { background: var(--p); color: #000; border: none; padding: 15px; width: 100%; border-radius: 12px; font-weight: bold; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; transition: 0.2s; box-shadow: 0 5px 0 #00aa00; margin-top: 10px; }
+        button:active { transform: translateY(3px); box-shadow: 0 2px 0 #00aa00; }
+
+        #res { display: none; margin-top: 25px; text-align: left; background: #000; padding: 15px; border-radius: 15px; border: 1px dashed var(--p); animation: slideUp 0.4s; }
+        .res-name { font-size: 1.6rem; font-weight: bold; text-align: center; margin-bottom: 20px; text-shadow: 0 0 5px var(--p); }
+
+        /* --- PURE CSS OMNITRIX HOLOGRAM (NHẸ VÀ ĐẸP) --- */
+        .hologram-container { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 20px; overflow: hidden; border-radius: 10px; background: radial-gradient(circle, #1a1a1a 0%, #000 70%); }
+        .omnitrix-css { width: 100px; height: 100px; background: #000; border: 4px solid var(--p); border-radius: 50%; position: relative; animation: rotateOmni 8s linear infinite, glow 3s ease-in-out infinite alternate; box-shadow: 0 0 15px var(--p); }
+        .omnitrix-css::after, .omnitrix-css::before { content: ''; position: absolute; width: 80%; height: 80%; top: 10%; left: 10%; background: var(--p); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: innerGlow 3s infinite; }
+        .omnitrix-css::before { background: #000; transform: scale(0.8); z-index: 1; clip-path: polygon(50% 10%, 90% 30%, 90% 70%, 50% 90%, 10% 70%, 10% 30%); }
+        
+        @keyframes rotateOmni { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes glow { from { box-shadow: 0 0 15px var(--p); } to { box-shadow: 0 0 30px var(--p); } }
+        @keyframes innerGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Stats */
+        .stat { margin-bottom: 12px; }
+        .stat-label { font-size: 0.8rem; color: #aaa; display: flex; justify-content: space-between; margin-bottom: 3px; }
+        .bar-bg { background: #222; height: 8px; border-radius: 4px; overflow: hidden; }
+        .bar-fill { background: var(--p); height: 100%; width: 0; transition: width 1s ease-out; box-shadow: 0 0 10px var(--p); }
+
+        /* Tactical Data */
+        .tactical { margin-top: 15px; border-top: 1px solid #222; padding-top: 15px; font-size: 0.85rem; line-height: 1.5; color: #bbb; }
+        .tactical i { color: var(--weak); font-weight: bold; font-style: normal; }
+        .danger { color: var(--danger); font-weight: bold; text-align: center; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>BIOMNITRIX OS V3</h1>
+
+    <div class="main-container">
+        <p style="margin-top:0; font-size:0.9rem">Chọn 2 mã ADN để lai tạo di truyền:</p>
+        <select id="a1"></select>
+        <select id="a2"></select>
+        <button onclick="fuse()">Kích Hoạt Lai Tạo</button>
+
+        <div id="res">
+            <div class="res-name" id="name"></div>
+
+            <div class="hologram-container">
+                <div class="omnitrix-css"></div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">SỨC MẠNH (STR) <span id="v1">0</span></div>
+                <div class="bar-bg"><div id="b1" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">TỐC ĐỘ (SPD) <span id="v2">0</span></div>
+                <div class="bar-bg"><div id="b2" class="bar-fill"></div></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">ĐỘ BỀN (DUR) <span id="v3">0</span></div>
+                <div class="bar-bg"><div id="b3" class="bar-fill"></div></div>
+            </div>
+
+            <div class="tactical">
+                <div class="danger" id="danger"></div>
+                <div id="desc"></div>
+                <p><i>ĐIỂM YẾU HỆ THỐNG:</i> <span id="weak"></span></p>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const data = {
+        "Heatblast": {s:80, v:70, d:85, w:"Sợ nước/băng", p:"điều khiển lửa"},
+        "Four Arms": {s:95, v:40, d:90, w:"Cồng kềnh, chậm chạp", p:"sức mạnh cơ bắp"},
+        "XLR8": {s:50, v:100, d:50, w:"Khó dừng gấp, kiệt sức nhanh", p:"tốc độ siêu thanh"},
+        "Diamondhead": {s:85, v:55, d:100, w:"Yếu trước sóng âm", p:"kim cương bất hoại"},
+        "Alien X": {s:100, v:100, d:100, w:"Đòi hỏi sự đồng thuận", p:"thực tại tối thượng"},
+        "Way Big": {s:100, v:45, d:95, w:"Mục tiêu quá lớn", p:"khổng lồ"},
+        "Feedback": {s:70, v:75, d:70, w:"Dễ quá tải điện", p:"năng lượng"},
+        "Humungousaur": {s:98, v:35, d:92, w:"Chậm, yếu với điện", p:"sức mạnh khủng long"}
+    };
+
+    const s1 = document.getElementById('a1'), s2 = document.getElementById('a2');
+    Object.keys(data).sort().forEach(n => { s1.innerHTML+=`<option>${n}</option>`; s2.innerHTML+=`<option>${n}</option>`; });
+
+    function fuse() {
+        const n1 = s1.value, n2 = s2.value;
+        if(n1==n2) return alert("Dữ liệu ADN trùng lặp!");
+        const v1 = data[n1], v2 = data[n2];
+        document.getElementById('res').style.display = "block";
+        document.getElementById('name').innerText = n1.slice(0,4).toUpperCase() + n2.slice(-4).toUpperCase();
+        
+        const set = (id, val, barId) => { 
+            document.getElementById(id).innerText = val + "/100";
+            document.getElementById(barId).style.width = val + "%";
+        };
+        // Tính stats (có bonus 10% lai tạo)
+        set('v1', Math.min(100, Math.round((v1.s+v2.s)/2 * 1.1)), 'b1');
+        set('v2', Math.min(100, Math.round((v1.v+v2.v)/2 * 1.1)), 'b2');
+        set('v3', Math.min(100, Math.round((v1.d+v2.d)/2 * 1.1)), 'b3');
+        
+        const total = (v1.s+v2.s+v1.v+v2.v+v1.d+v2.d)/3;
+        document.getElementById('danger').innerText = `CẤP ĐỘ NGUY HIỂM: ${total > 250 ? 'CỰC KỲ CAO' : 'CAO'}`;
+        document.getElementById('desc').innerText = `Thực thể này sở hữu đồng thời ${v1.p} và ${v2.p}. Một sự kết hợp Tactical hoàn hảo!`;
+        document.getElementById('weak').innerText = `${v1.w} / ${v2.w}`;
+    }
+</script>
+</body>
+</html>
